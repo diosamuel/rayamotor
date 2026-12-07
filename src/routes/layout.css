@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+	--color-lime-accent: #d6f24d;
+}
+
+html,
+body {
+	font-family: var(--font-sans);
+	background-color: #0b1512;
+	-webkit-font-smoothing: antialiased;
+}
