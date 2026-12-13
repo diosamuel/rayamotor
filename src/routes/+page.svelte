@@ -8,6 +8,7 @@
 		name: 'Bengkel Mobil Raya Motor',
 		description,
 		image: '/jumbotron.jpg',
+		telephone: '+6281281590661',
 		address: {
 			'@type': 'PostalAddress',
 			streetAddress:
@@ -29,6 +30,8 @@
 			'tune up',
 			'ganti oli',
 			'servis rem',
+			'ganti kampas kopling',
+			'kelistrikan mobil',
 			'servis AC mobil',
 			'perbaikan mesin mobil'
 		],
@@ -38,6 +41,9 @@
 	const mapsUrl = 'https://share.google/7Knw9jgmn3GQCjOsx';
 	const mapsEmbedUrl =
 		'https://www.google.com/maps?q=Bengkel%20Mobil%20Raya%20Motor%2C%20Jl.%20Raya%20Cipayung%20No.19%2C%20Bojong%20Pondok%20Terong%2C%20Depok&output=embed';
+
+	const phoneDisplay = '0812-8159-0661';
+	const phoneHref = 'tel:+6281281590661';
 </script>
 
 <svelte:head>
@@ -67,147 +73,172 @@
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
-<section class="relative flex min-h-dvh w-full flex-col overflow-hidden bg-[#0b1512] text-white">
+<main class="flex min-h-dvh w-full flex-col bg-black">
+<section class="relative flex flex-1 flex-col overflow-hidden bg-black text-white">
 	<img
 		src="/jumbotron.jpg"
 		alt="Montir Raya Motor sedang memeriksa mesin mobil"
 		class="absolute inset-0 h-full w-full object-cover object-center"
 	/>
-	<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25"></div>
-	<div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/10 to-transparent"></div>
+	<div class="absolute inset-0 bg-black/40"></div>
 
-	<header
-		class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-6 py-6 lg:px-10 lg:py-8"
-	>
-		<a href="/" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
-			<span
-				class="grid size-9 place-items-center rounded-xl bg-lime-accent text-[#0b1512] shadow-lg shadow-lime-accent/20"
-			>
-				<svg viewBox="0 0 24 24" fill="none" class="size-5" aria-hidden="true">
-					<path
-						d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a1.4 1.4 0 0 0 2 2l6-6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3Z"
-						fill="currentColor"
-					/>
-				</svg>
-			</span>
-			<span class="uppercase tracking-[0.18em]">Raya Motor</span>
-		</a>
-
-		<nav class="hidden items-center gap-8 text-sm font-medium text-white/75 md:flex">
-			<a href="#layanan" class="transition-colors hover:text-white">Layanan</a>
-			<a href="#tentang" class="transition-colors hover:text-white">Tentang</a>
-			<a href="#harga" class="transition-colors hover:text-white">Harga</a>
-			<a href="#kontak" class="transition-colors hover:text-white">Kontak</a>
-		</nav>
-
-		<a
-			href="#kontak"
-			class="rounded-full border border-white/25 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+	<header class="absolute inset-x-0 top-0 z-20 border-b border-white/10 bg-black">
+		<div
+			class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-6 px-6 lg:h-20 lg:px-10"
 		>
-			Hubungi Kami
-		</a>
+			<a href="/" class="text-base font-extrabold tracking-tight lg:text-lg">RayaMotor</a>
+
+			<div class="flex items-center gap-6 lg:gap-10">
+				<nav class="hidden items-center gap-6 text-sm font-medium text-white/75 lg:flex">
+					<a href="#layanan" class="transition-colors hover:text-white">Layanan</a>
+					<a href="#tentang" class="transition-colors hover:text-white">Tentang</a>
+					<a href="#harga" class="transition-colors hover:text-white">Harga</a>
+					<a href="#kontak" class="transition-colors hover:text-white">Kontak</a>
+				</nav>
+
+				<a
+					href={phoneHref}
+					class="inline-flex h-10 items-center rounded-full border border-white/30 bg-white/5 px-5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+				>
+					Hubungi Kami
+				</a>
+			</div>
+		</div>
 	</header>
 
-	<div class="relative z-10 mt-auto w-full">
-		<div class="mx-auto w-full max-w-7xl px-6 pb-12 lg:px-10 lg:pb-20">
-			<div class="max-w-2xl">
-				<h1
-					class="text-5xl font-extrabold leading-[0.98] tracking-tight text-balance sm:text-6xl lg:text-7xl"
-				>
-					Bengkel Mobil <span class="text-lime-accent">Raya Motor</span>
-				</h1>
+	<div class="relative z-10 mt-[10px] w-full">
+		<div class="mx-auto w-full max-w-7xl px-6 pb-8 pt-20 lg:px-10 lg:pb-10 lg:pt-24">
+			<div class="grid grid-cols-12 items-end gap-6 lg:gap-8">
+				<div class="relative isolate col-span-12 lg:col-span-7">
+					<p class="text-xs uppercase tracking-[0.96px] text-white/70">
+						Citayam · Depok · Jawa Barat
+					</p>
 
-				<p class="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-					Bengkel mobil Raya Motor di Citayam, Depok. Servis, perawatan, dan perbaikan mobil
-					dengan teknisi berpengalaman serta peralatan modern—presisi, transparan, dan tepat
-					waktu.
-				</p>
+					<h1
+						class="mt-2 max-w-[815px] text-4xl font-semibold leading-[1.05] tracking-tight text-balance text-white sm:text-5xl lg:text-6xl"
+					>
+						Bengkel Mobil Raya Motor
+					</h1>
 
-				<div class="mt-9 flex flex-wrap items-center gap-3">
+					<p class="mt-5 max-w-[560px] text-base leading-relaxed text-white/70 sm:text-lg">
+						Bengkel mobil Raya Motor di Citayam, Depok. Servis, perawatan, dan perbaikan mobil
+						dengan teknisi berpengalaman serta peralatan modern, presisi dan tepat waktu.
+					</p>
+
 					<a
-						href="#kontak"
-						class="group inline-flex items-center gap-2.5 rounded-full bg-lime-accent px-6 py-3.5 text-sm font-bold text-[#0b1512] transition-transform hover:-translate-y-0.5"
+						href={phoneHref}
+						class="group mt-7 inline-flex h-10 items-center gap-2 rounded-full border border-white/40 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
 					>
 						Booking Servis
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2.5"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							class="size-4 transition-transform group-hover:translate-x-0.5"
+						<i
+							class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"
 							aria-hidden="true"
-						>
-							<path d="M7 17 17 7M9 7h8v8" />
-						</svg>
-					</a>
-					<a
-						href="#layanan"
-						class="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
-					>
-						Lihat Layanan
+						></i>
 					</a>
 				</div>
-			</div>
 
-			<div
-				class="mt-12 grid gap-8 border-t border-white/15 pt-6 sm:grid-cols-[minmax(0,1fr)_18rem] sm:items-end lg:mt-16"
-			>
-				<address class="flex max-w-lg gap-3 not-italic">
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.8"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						class="mt-0.5 size-5 shrink-0 text-lime-accent"
-						aria-hidden="true"
-					>
-						<path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z" />
-						<circle cx="12" cy="10" r="2.5" />
-					</svg>
-					<div class="text-sm">
-						<span class="block text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
-							Lokasi Bengkel
-						</span>
-						<p class="mt-1 leading-relaxed text-white/80">
-							Jl. Raya Cipayung No.19, RT.06/RW.10, Bojong Pondok Terong, Kec. Cipayung,
-							Kota Depok, Jawa Barat 16437
-						</p>
-						<a
-							href={mapsUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="mt-1.5 inline-flex items-center gap-1.5 font-semibold text-lime-accent hover:underline"
-						>
-							Buka di Google Maps
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2.5"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								class="size-3.5"
+				<div class="col-span-12 lg:col-span-5">
+					<div class="rounded-3xl border border-white/10 bg-black/30 p-4 backdrop-blur-md sm:p-5">
+						<address class="flex gap-3 not-italic">
+							<i
+								class="fa-solid fa-location-dot mt-0.5 shrink-0 text-lg text-white"
 								aria-hidden="true"
-							>
-								<path d="M7 17 17 7M9 7h8v8" />
-							</svg>
-						</a>
-					</div>
-				</address>
+							></i>
+							<div class="text-sm">
+								<span
+									class="block text-xs font-semibold uppercase tracking-[0.14em] text-white/50"
+								>
+									Lokasi Bengkel
+								</span>
+								<p class="mt-1 leading-relaxed text-white/80">
+									Jl. Raya Cipayung No.19, RT.06/RW.10, Bojong Pondok Terong, Kec. Cipayung,
+									Kota Depok, Jawa Barat 16437
+								</p>
+								<a
+									href={phoneHref}
+									class="mt-1.5 flex items-center gap-1.5 font-semibold text-white hover:underline"
+								>
+									<i class="fa-solid fa-phone text-xs" aria-hidden="true"></i>
+									{phoneDisplay}
+								</a>
+								<a
+									href={mapsUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="mt-1 inline-flex items-center gap-1.5 font-semibold text-white hover:underline"
+								>
+									Buka di Google Maps
+									<i
+										class="fa-solid fa-arrow-up-right-from-square text-xs"
+										aria-hidden="true"
+									></i>
+								</a>
+							</div>
+						</address>
 
-				<iframe
-					src={mapsEmbedUrl}
-					title="Lokasi Bengkel Mobil Raya Motor di Google Maps"
-					loading="lazy"
-					referrerpolicy="no-referrer-when-downgrade"
-					allowfullscreen
-					class="h-44 w-full rounded-2xl border border-white/15 shadow-lg shadow-black/20"
-				></iframe>
+						<iframe
+							src={mapsEmbedUrl}
+							title="Lokasi Bengkel Mobil Raya Motor di Google Maps"
+							loading="lazy"
+							referrerpolicy="no-referrer-when-downgrade"
+							allowfullscreen
+							class="mt-4 h-32 w-full rounded-2xl border border-white/10 lg:h-36"
+						></iframe>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
 </section>
+
+<section class="bg-white text-black">
+	<div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+		<div class="grid grid-cols-1 divide-y divide-black/10 py-0 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+			<div class="animate-float py-4 motion-reduce:animate-none sm:px-8">
+				<p class="text-3xl font-bold tracking-tight lg:text-4xl">10+</p>
+				<p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-black/55">
+					Tahun Layanan
+				</p>
+			</div>
+			<div
+				class="animate-float py-4 [animation-delay:-1.6s] motion-reduce:animate-none sm:px-8"
+			>
+				<p class="text-3xl font-bold tracking-tight lg:text-4xl">300+</p>
+				<p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-black/55">Servis</p>
+			</div>
+			<div
+				class="animate-float py-4 [animation-delay:-3.2s] motion-reduce:animate-none sm:px-8"
+			>
+				<div class="relative h-7 overflow-hidden text-lg font-semibold whitespace-nowrap lg:h-8 lg:text-xl">
+					<span class="absolute inset-0 animate-roll-text motion-reduce:animate-none">
+						Ganti Oli
+					</span>
+					<span
+						class="absolute inset-0 animate-roll-text [animation-delay:3s] motion-reduce:hidden"
+					>
+						Tune-Up
+					</span>
+					<span
+						class="absolute inset-0 animate-roll-text [animation-delay:6s] motion-reduce:hidden"
+					>
+						Servis Rem
+					</span>
+					<span
+						class="absolute inset-0 animate-roll-text [animation-delay:9s] motion-reduce:hidden"
+					>
+						Ganti Kampas Kopling
+					</span>
+					<span
+						class="absolute inset-0 animate-roll-text [animation-delay:12s] motion-reduce:hidden"
+					>
+						Kelistrikan
+					</span>
+				</div>
+				<p class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-black/55">
+					Perbaikan Umum
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+</main>

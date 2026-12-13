@@ -2,12 +2,45 @@
 
 @theme {
 	--font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-	--color-lime-accent: #d6f24d;
+	--animate-float: float 5s ease-in-out infinite;
+	--animate-roll-text: roll-text 15s ease-in-out infinite both;
+}
+
+@keyframes float {
+	0%,
+	100% {
+		transform: translateY(-5px);
+	}
+	50% {
+		transform: translateY(5px);
+	}
+}
+
+@keyframes roll-text {
+	0% {
+		transform: translateY(-130%);
+		opacity: 0;
+	}
+	2.5% {
+		opacity: 1;
+	}
+	16% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	20% {
+		transform: translateY(130%);
+		opacity: 0;
+	}
+	100% {
+		transform: translateY(130%);
+		opacity: 0;
+	}
 }
 
 html,
 body {
 	font-family: var(--font-sans);
-	background-color: #0b1512;
+	background-color: #000;
 	-webkit-font-smoothing: antialiased;
 }
